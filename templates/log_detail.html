@@ -1,0 +1,22 @@
+{% extends "base_fitness.html" %}
+
+{% block title %}Workout Log Detail{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm text-center">
+    <div class="card-body">
+        <h2 class="card-title mb-4">Workout Details</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-start">
+                <p class="lead mb-2"><strong><i class="fas fa-calendar-alt me-2 text-primary"></i>Date:</strong> {{ log.date.strftime('%Y-%m-%d') }}</p>
+                <p class="mb-2"><strong><i class="fas fa-running me-2 text-primary"></i>Type:</strong> {{ log.type }}</p>
+                <p class="mb-2"><strong><i class="fas fa-hourglass-half me-2 text-primary"></i>Duration:</strong> {{ log.duration }} minutes</p>
+                <p class="mb-4"><strong><i class="fas fa-fire me-2 text-primary"></i>Calories Burned:</strong> {{ log.calories }} kcal</p>
+                <p class="mb-4"><strong><i class="fas fa-notes-medical me-2 text-primary"></i>Notes:</strong> {% if log.notes %}{{ log.notes }}{% else %}<em>No notes.</em>{% endif %}</p>
+            </div>
+        </div>
+        <hr class="my-4">
+        <a href="{{ url_for('workout_logs') }}" class="btn btn-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Back to All Logs</a>
+    </div>
+</div>
+{% endblock %}

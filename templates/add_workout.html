@@ -1,0 +1,32 @@
+{% extends "base_fitness.html" %}
+
+{% block title %}Add Workout{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center mb-4">Add New Workout Log</h2>
+    <form method="POST" action="{{ url_for('add_workout') }}">
+        <div class="mb-3">
+            <label for="date" class="form-label">Date:</label>
+            <input type="date" class="form-control" id="date" name="date" value="{{ date_str or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label">Workout Type:</label>
+            <input type="text" class="form-control" id="type" name="type" value="{{ workout_type or '' }}" placeholder="e.g., Strength Training, Cardio, Yoga" required>
+        </div>
+        <div class="mb-3">
+            <label for="duration" class="form-label">Duration (minutes):</label>
+            <input type="number" class="form-control" id="duration" name="duration" min="1" value="{{ duration_str or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="calories" class="form-label">Calories Burned (estimated):</label>
+            <input type="number" class="form-control" id="calories" name="calories" min="0" value="{{ calories_str or '' }}">
+        </div>
+        <div class="mb-3">
+            <label for="notes" class="form-label">Notes (Optional):</label>
+            <textarea class="form-control" id="notes" name="notes" rows="3">{{ notes or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg"><i class="fas fa-save me-2"></i>Log Workout</button>
+    </form>
+</div>
+{% endblock %}

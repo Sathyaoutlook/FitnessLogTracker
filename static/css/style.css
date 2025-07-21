@@ -1,0 +1,33 @@
+body {
+    background-color: #eef4f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 850px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.card {
+    border: none;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.07);
+}
+
+.log-item {
+    border-bottom: 1px solid #e0e6eb;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.log-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.duration-info, .calories-info {
+    font-weight: bold;
+    color: #0056b3;
+}
